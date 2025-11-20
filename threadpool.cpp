@@ -11,6 +11,8 @@ ThreadPool::~ThreadPool() { stop_(); }
 
 bool ThreadPool::isStopped() const { return isStopped_.load(); }
 
+unsigned int ThreadPool::getIdleThreadCount() const { return idleThreadCount_.load(); }
+
 ThreadPool::ThreadPool(unsigned int initThreadCount)
     : idleThreadCount_(std::max(1u, initThreadCount)), isStopped_(false) {
     start_();

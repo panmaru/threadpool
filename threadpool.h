@@ -69,12 +69,14 @@ public:
         {
             std::lock_guard<std::mutex> guard(mtx_);
             tasks_.emplace([task] { (*task)(); });
-            cond_.notify_one();
         }
+        cond_.notify_one();
         return ret;
     }
 
     bool isStopped() const;
+
+    unsigned int getIdleThreadCount() const;
 
 protected:
     /**
